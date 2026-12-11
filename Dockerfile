@@ -4,7 +4,7 @@
 # Base: Node 22 LTS on Alpine, digest-pinned (Dependabot bumps it), with
 # the pnpm version the lockfile was written by.
 # ──────────────────────────────────────────────────────────────────────
-FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS base
+FROM node:25-alpine@sha256:bdf2cca6fe3dabd014ea60163eca3f0f7015fbd5c7ee1b0e9ccb4ced6eb02ef4 AS base
 RUN corepack enable && corepack prepare pnpm@9.15.0 --activate
 WORKDIR /app
 
@@ -52,7 +52,7 @@ RUN pnpm build
 # ──────────────────────────────────────────────────────────────────────
 # runner: the standalone bundle and nothing else
 # ──────────────────────────────────────────────────────────────────────
-FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS runner
+FROM node:25-alpine@sha256:bdf2cca6fe3dabd014ea60163eca3f0f7015fbd5c7ee1b0e9ccb4ced6eb02ef4 AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
